@@ -18,8 +18,9 @@ const parseJwt = (token) => {
   }
 };
 
-const Dashboard = () => {
+const Profile = () => {
   const stored = localStorage.getItem("user");
+  console.log(stored);
 
   let user = null;
 
@@ -28,18 +29,17 @@ const Dashboard = () => {
     try {
       user = JSON.parse(stored);
     } catch (e) {
+      console.log(e);
       // 2) If it isn't JSON, assume it's a JWT token string and try to decode
       user = parseJwt(stored);
     }
   }
-  ``;
-  //   console.log("user all info", user);
-  //   console.log("given_name:", user?.given_name);
-  //   console.log(user?.picture);
+
+  console.log(user);
 
   return (
     <div>
-      <span>Dashboard</span>
+      <span>Profile page</span>
       <div className="flex items-center gap-5">
         <img src={user?.picture} alt="user picture" />
         <h2>
@@ -50,4 +50,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Profile;
